@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hitesh Chitte | Creative Portfolio</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --cream: #f3eee7;
+    --red: #a52b40;
+    --dark-red: #461b29;
+    --orange: #d77b55;
+    --ink: #282020;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: Arial, sans-serif;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.container {
+    width: 88%;
+    max-width: 1250px;
+    margin: auto;
+}
+
+/* NAVIGATION */
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 28px 0;
+}
+
+.logo {
+    font-size: 19px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.logo span {
+    color: var(--red);
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.nav-links a:hover {
+    color: var(--red);
+}
+
+/* HERO */
+
+.hero {
+    min-height: 650px;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    background: var(--cream);
+    padding: 70px 0;
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    align-items: center;
+    gap: 30px;
+    position: relative;
+    z-index: 2;
+}
+
+.intro {
+    color: var(--red);
+    letter-spacing: 4px;
+    font-size: 12px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.hero h1 {
+    font-size: clamp(55px, 8vw, 112px);
+    line-height: .94;
+    letter-spacing: -7px;
+    margin: 25px 0;
+    text-transform: uppercase;
+}
+
+.hero h1 span {
+    color: var(--red);
+    display: block;
+}
+
+.hero-description {
+    max-width: 430px;
+    color: #71666a;
+    line-height: 1.8;
+    font-size: 15px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.btn {
+    padding: 14px 22px;
+    border: 1px solid var(--dark-red);
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.btn-primary {
+    background: var(--dark-red);
+    color: white;
+}
+
+.btn:hover {
+    background: var(--red);
+    color: white;
+    border-color: var(--red);
+}
+
+/* ABSTRACT ART */
+
+.art-area {
+    height: 500px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.art-photo {
+    position: relative;
+    z-index: 3;
+    width: min(100%, 410px);
+    height: 500px;
+    object-fit: contain;
+    object-position: center bottom;
+    border-radius: 0;
+    filter: drop-shadow(0 22px 28px rgba(38, 15, 23, 0.22));
+    display: block;
+}
+
+.art-label {
+    position: absolute;
+    z-index: 4;
+    right: 0;
+    bottom: 18px;
+    background: var(--cream);
+    padding: 15px 20px;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    box-shadow: 0 6px 18px rgba(38, 15, 23, 0.08);
+}
+
+.art-number {
+    position: absolute;
+    z-index: 1;
+    left: 10px;
+    top: 20px;
+    font-size: 80px;
+    font-weight: 900;
+    color: rgba(70,27,41,.12);
+}
+
+/* DECORATIVE TEXT */
+
+.vertical-text {
+    position: absolute;
+    right: 20px;
+    top: 45%;
+    writing-mode: vertical-rl;
+    letter-spacing: 5px;
+    font-size: 10px;
+    color: var(--red);
+}
+
+/* INTRO STRIP */
+
+.marquee {
+    background: var(--dark-red);
+    color: white;
+    padding: 22px 0;
+    text-align: center;
+    font-size: 13px;
+    letter-spacing: 4px;
+    font-weight: bold;
+}
+
+/* ABOUT */
+
+section {
+    padding: 100px 0;
+}
+
+.section-label {
+    color: var(--red);
+    font-size: 12px;
+    letter-spacing: 4px;
+    font-weight: bold;
+}
+
+.section-title {
+    font-size: clamp(38px, 6vw, 65px);
+    line-height: 1;
+    margin: 20px 0 35px;
+    letter-spacing: -3px;
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+}
+
+.about-text {
+    color: #71666a;
+    line-height: 1.9;
+    font-size: 15px;
+}
+
+.about-text p {
+    margin-bottom: 20px;
+}
+
+.about-highlight {
+    background: var(--red);
+    color: white;
+    padding: 35px;
+    font-size: 22px;
+    font-weight: bold;
+    line-height: 1.5;
+    align-self: start;
+}
+
+/* SKILLS */
+
+.skills-section {
+    background: #e9dfd7;
+}
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.skill {
+    background: var(--cream);
+    padding: 28px;
+    border-bottom: 4px solid var(--red);
+}
+
+.skill h3 {
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.skill p {
+    color: #71666a;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* PROJECTS */
+
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.project {
+    background: white;
+    padding: 35px;
+    min-height: 240px;
+    border: 1px solid #e4d8d2;
+}
+
+.project-number {
+    color: var(--red);
+    font-size: 12px;
+    letter-spacing: 3px;
+}
+
+.project h3 {
+    font-size: 26px;
+    margin: 25px 0 12px;
+}
+
+.project p {
+    color: #71666a;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* EDUCATION */
+
+.education {
+    background: var(--dark-red);
+    color: white;
+}
+
+.education .section-label {
+    color: #e89b9d;
+}
+
+.education-card {
+    border-left: 3px solid var(--orange);
+    padding: 10px 25px;
+}
+
+.education-card h3 {
+    font-size: 27px;
+    margin: 10px 0;
+}
+
+.education-card p {
+    color: #e0cbd0;
+}
+
+/* CONTACT */
+
+.contact {
+    background: var(--red);
+    color: white;
+}
+
+.contact .section-label {
+    color: #f5c6bd;
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.contact-item {
+    border-bottom: 1px solid rgba(255,255,255,.4);
+    padding: 15px 0;
+}
+
+.contact-item small {
+    color: #f5c6bd;
+    letter-spacing: 2px;
+}
+
+.contact-item p {
+    margin-top: 7px;
+    overflow-wrap: anywhere;
+}
+
+/* FOOTER */
+
+footer {
+    background: #260f17;
+    color: #d7c4c8;
+    text-align: center;
+    padding: 25px;
+    font-size: 12px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 850px) {
+    .hero-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .art-area {
+        height: 440px;
+        margin-top: 20px;
+    }
+
+    .about-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+}
+
+@media(max-width: 600px) {
+    .container {
+        width: 90%;
+    }
+
+    nav {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        gap: 15px;
+        font-size: 11px;
+    }
+
+    .hero {
+        padding: 65px 0 35px;
+    }
+
+    .hero h1 {
+        font-size: 57px;
+        letter-spacing: -4px;
+    }
+
+    .art-area {
+        height: 390px;
+    }
+
+    .art-photo {
+        width: min(88vw, 330px);
+        height: 390px;
+    }
+
+    .art-number {
+        font-size: 55px;
+    }
+
+    section {
+        padding: 65px 0;
+    }
+
+    .skills-grid,
+    .project-grid,
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .about-highlight {
+        font-size: 19px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="container">
+    <nav>
+        <a href="#home" class="logo">HITESH<span>.</span>DEV</a>
+
+        <div class="nav-links">
+            <a href="#home">HOME</a>
+            <a href="#about">ABOUT</a>
+            <a href="#skills">SKILLS</a>
+            <a href="#projects">WORK</a>
+            <a href="#contact">CONTACT</a>
+        </div>
+    </nav>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+    <div class="container hero-grid">
+
+        <div>
+            <p class="intro">Engineering Student / Developer</p>
+
+            <h1>
+                Hitesh
+                <span>Chitte.</span>
+            </h1>
+
+            <p class="hero-description">
+                I am an AI and Data Science engineering student
+                exploring technology, programming and creative
+                ways to build things.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#projects" class="btn btn-primary">EXPLORE MY WORK</a>
+                <a href="#contact" class="btn">GET IN TOUCH</a>
+            </div>
+        </div>
+
+        <div class="art-area">
+            <div class="art-number">01</div>
+
+            <img src="./image/cuttout.webp"
+                 alt="Portrait of Hitesh Chitte"
+                 class="art-photo">
+
+            <div class="art-label">CREATIVE MIND / 2026</div>
+        </div>
+
+    </div>
+
+    <div class="vertical-text">DESIGN / CODE / CREATE</div>
+</section>
+
+<div class="marquee">
+    TECHNOLOGY &nbsp; • &nbsp; CREATIVITY &nbsp; • &nbsp; DEVELOPMENT
+</div>
+
+<section id="about">
+    <div class="container">
+        <p class="section-label">01 — WHO AM I?</p>
+        <h2 class="section-title">Beyond the<br>ordinary.</h2>
+
+        <div class="about-grid">
+            <div class="about-text">
+                <p>
+                    Hello! I am Hitesh Devendra Chitte,
+                    pursuing B.E. in Artificial Intelligence
+                    and Data Science at MET Institute of
+                    Engineering, Nashik.
+                </p>
+
+                <p>
+                    I am interested in computers, software
+                    development and understanding how
+                    technology works.
+                </p>
+
+                <p>
+                    Currently, I am learning HTML, CSS and
+                    programming while exploring new ideas
+                    and building my technical foundation.
+                </p>
+            </div>
+
+            <div class="about-highlight">
+                "Curiosity is where every interesting
+                idea begins."
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="skills-section" id="skills">
+    <div class="container">
+        <p class="section-label">02 — MY TOOLKIT</p>
+        <h2 class="section-title">Learning &<br>exploring.</h2>
+
+        <div class="skills-grid">
+            <div class="skill">
+                <h3>HTML</h3>
+                <p>Building the structure of websites.</p>
+            </div>
+
+            <div class="skill">
+                <h3>CSS</h3>
+                <p>Designing layouts and visual experiences.</p>
+            </div>
+
+            <div class="skill">
+                <h3>Java</h3>
+                <p>Exploring programming fundamentals.</p>
+            </div>
+
+            <div class="skill">
+                <h3>Artificial Intelligence</h3>
+                <p>Learning AI and data science concepts.</p>
+            </div>
+
+            <div class="skill">
+                <h3>Problem Solving</h3>
+                <p>Developing logical and analytical thinking.</p>
+            </div>
+
+            <div class="skill">
+                <h3>Technology</h3>
+                <p>Exploring computers and software.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="projects">
+    <div class="container">
+        <p class="section-label">03 — SELECTED WORK</p>
+        <h2 class="section-title">Things I've<br>been building.</h2>
+
+        <div class="project-grid">
+            <div class="project">
+                <p class="project-number">PROJECT / 001</p>
+                <h3>Personal Portfolio</h3>
+                <p>
+                    A personal website showcasing my background,
+                    interests and development journey using HTML
+                    and CSS.
+                </p>
+            </div>
+
+            <div class="project">
+                <p class="project-number">PROJECT / 002</p>
+                <h3>Coming Next</h3>
+                <p>
+                    More ideas, experiments and projects
+                    will be added as I continue learning
+                    and developing.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="education" id="education">
+    <div class="container">
+        <p class="section-label">04 — EDUCATION</p>
+        <h2 class="section-title">My academic<br>journey.</h2>
+
+        <div class="education-card">
+            <p>UNDERGRADUATE ENGINEERING</p>
+            <h3>B.E. Artificial Intelligence & Data Science</h3>
+            <p>MET Institute of Engineering, Nashik</p>
+        </div>
+    </div>
+</section>
+
+<section class="contact" id="contact">
+    <div class="container">
+        <p class="section-label">05 — LET'S CONNECT</p>
+        <h2 class="section-title">Have an idea?<br>Let's talk.</h2>
+
+        <div class="contact-grid">
+            <div class="contact-item">
+                <small>EMAIL</small>
+                <p>
+                    <a href="mailto:hiteshchitte60@gmail.com">
+                        hiteshchitte60@gmail.com
+                    </a>
+                </p>
+            </div>
+
+            <div class="contact-item">
+                <small>PHONE</small>
+                <p>
+                    <a href="tel:+917020217208">
+                        +91 7020217208
+                    </a>
+                </p>
+            </div>
+
+            <div class="contact-item">
+                <small>LOCATION</small>
+                <p>Nashik, India</p>
+            </div>
+
+            <div class="contact-item">
+                <small>GITHUB</small>
+                <p>
+                    <a href="https://github.com/" target="_blank">
+                        Visit my GitHub
+                    </a>
+                </p>
+            </div>
+
+            <div class="contact-item">
+                <small>LINKEDIN</small>
+                <p>
+                    <a href="https://www.linkedin.com/" target="_blank">
+                        Visit my LinkedIn
+                    </a>
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+</main>
+
+<footer>
+    © 2026 Hitesh Devendra Chitte — Designed & built with curiosity.
+</footer>
+
+</body>
+</html>
